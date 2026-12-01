@@ -4,16 +4,19 @@ A nail art inspiration app: describe a look and get AI-generated design ideas wi
 
 Built with React, Vite, Framer Motion, and the Claude API.
 
-## Run locally
+## Run the frontend
 
 ```bash
 npm install
-cp .env.example .env.local   # add your Anthropic API key
-npx vercel dev               # runs the app and the /api/search function
+npm run dev
 ```
 
-`npm run dev` alone starts the frontend, but AI search needs the `/api/search` function, so use `vercel dev`.
+The feed and UI work out of the box.
 
-## Deploy
+## AI search
 
-Import the repo on Vercel and add `ANTHROPIC_API_KEY` under Environment Variables. The key stays server-side in `api/search.js` and is never sent to the browser.
+AI search sends requests to `/api/search`, which must be a small backend that holds your Anthropic API key and forwards the request to the Claude API. The key is never placed in the browser, because anything in frontend code is public.
+
+`api/search.js` is a reference implementation of that backend (written as a serverless function). To enable AI search, run it on any platform that supports serverless functions or Node servers, set `ANTHROPIC_API_KEY` as an environment variable (see `.env.example`), and make sure the frontend can reach it at `/api/search`.
+
+Without a backend, the app still loads, but AI search will return an error.
