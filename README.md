@@ -13,6 +13,7 @@ npm run dev
 
 The feed and UI work out of the box.
 
+
 ## AI search
 
 AI search sends requests to `/api/search`, which must be a small backend that holds your Anthropic API key and forwards the request to the Claude API. The key is never placed in the browser, because anything in frontend code is public.
